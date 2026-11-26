@@ -20,5 +20,6 @@
   { "code": "rca",   "function": "Root Certificate Authority", "examples": "Offline/air-gapped root CA, only brought online to sign the intermediate CA or issue a CRL" },
   { "code": "sca",   "function": "Subordinate / Issuing CA",   "examples": "Online issuing CA that signs end-entity certificates day to day" },
   { "code": "sbc",   "function": "Session Border Controller",  "examples": "SIP trunk/session border controller for telephony" },
-  { "code": "fax",   "function": "Fax Server",                 "examples": "T.38/SIP fax server, ATA-backed fax gateway" }
+  { "code": "fax",   "function": "Fax Server",                 "examples": "T.38/SIP fax server, ATA-backed fax gateway" },
+  { "code": "web",   "function": "Browser / Web Target",       "examples": "Headless browser container exposed via VNC as a Guacamole web-access target" }
 ]
