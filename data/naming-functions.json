@@ -18,5 +18,7 @@
   { "code": "mgmt",  "function": "Management",                 "examples": "Jump host, Ansible control node, management proxy" },
   { "code": "app",   "function": "Application / Docker Host",  "examples": "Generic Application host (e.g. Docker host, container host, VM host)" },
   { "code": "rca",   "function": "Root Certificate Authority", "examples": "Offline/air-gapped root CA, only brought online to sign the intermediate CA or issue a CRL" },
-  { "code": "sca",   "function": "Subordinate / Issuing CA",   "examples": "Online issuing CA that signs end-entity certificates day to day" }
+  { "code": "sca",   "function": "Subordinate / Issuing CA",   "examples": "Online issuing CA that signs end-entity certificates day to day" },
+  { "code": "sbc",   "function": "Session Border Controller",  "examples": "SIP trunk/session border controller for telephony" },
+  { "code": "fax",   "function": "Fax Server",                 "examples": "T.38/SIP fax server, ATA-backed fax gateway" }
 ]

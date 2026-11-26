@@ -7,5 +7,6 @@
   { "role": "noc", "context": "Network Operating Center",                        "example": "ansible.noc.clb-sol.dev" },
   { "role": "net", "context": "Network Services",                                "example": "hau-sw201.net.clb-sol.dev" },
   { "role": "docker", "context": "Generic Docker/container hosts",               "example": "oci-fra-app01.docker.clb-sol.dev" },
-  { "role": "pki",    "context": "Certificate Authorities (Root + Subordinate)", "example": "oci-fra-sca01.pki.clb-sol.dev" }
+  { "role": "pki",    "context": "Certificate Authorities (Root + Subordinate)", "example": "oci-fra-sca01.pki.clb-sol.dev" },
+  { "role": "tel",    "context": "Telephony Services (fax, SBC)",                "example": "hau-fax01.tel.clb-sol.dev" }
 ]
