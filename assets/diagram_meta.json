@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-08 05:58 UTC",
+  "generated_at": "2026-12-15 13:41 UTC",
   "source": "netbox",
   "saas_count": 3,
-  "device_count": 48,
+  "device_count": 54,
   "pub_nodes": 3,
   "lab_nodes": 15,
   "vm_count": 10,
