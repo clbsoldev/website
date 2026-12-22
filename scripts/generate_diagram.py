@@ -101,9 +101,9 @@ TAG_NO_VMS         = "diagram-no-vms"
 TAG_CLUSTER_EXCLUDE = "diagram-cluster-exclude"  # skip this cluster in --cluster-diagrams
 TAG_CLUSTER_NO_BOX  = "diagram-cluster-no-box"   # render cluster as solo node in main diagram
 
-# Netbox statuses that are never drawn (decommissioned objects).
-# offline / planned / staged / failed stay visible with a grey border.
-HIDDEN_STATUSES = {"decommissioning"}
+# Only objects with these Netbox statuses are drawn (whitelist).
+# Everything else (offline, failed, decommissioning, inventory, ...) is hidden.
+VISIBLE_STATUSES = {"active", "staged", "planned"}
 
 # ── Static fallback (when Netbox is unreachable / no tagged devices) ──────────
 FALLBACK_PUBLIC: list[dict] = [
@@ -181,7 +181,7 @@ def _str(obj: dict | None, key: str) -> str:
 
 def _is_hidden(d: dict) -> bool:
     """True if the Netbox object has a status that should not appear in diagrams."""
-    return _str(d.get("status"), "value") in HIDDEN_STATUSES
+    return _str(d.get("status"), "value") not in VISIBLE_STATUSES
 
 def _make_node(d: dict, tags: set[str], source: str = "device") -> dict:
     """Build a unified node dict from a Netbox device or VM record."""
@@ -1714,3 +1714,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
