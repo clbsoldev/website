@@ -1,15 +1,66 @@
 {
-  "generated_at": "2026-12-22 18:02 UTC",
+  "generated_at": "2026-12-22 19:29 UTC",
   "source": "netbox",
   "saas_count": 3,
   "device_count": 60,
   "pub_nodes": 3,
-  "lab_nodes": 16,
+  "lab_nodes": 14,
   "vm_count": 10,
-  "cable_count": 13,
+  "cable_count": 12,
   "tunnel_count": 2,
   "tunnel_source": "netbox",
-  "clusters": [],
+  "clusters": [
+    {
+      "name": "DS920+",
+      "description": "24x7 running Synology Container Manager & Virtual Maschine Manager",
+      "notes": "Hosting Docker Containers and VM's with high disk read/write actions",
+      "node_count": 1,
+      "nodes": [
+        "synology-ds920plus"
+      ],
+      "vm_count": 4,
+      "svg": "assets/diagram-cluster-ds920+.svg",
+      "png": "assets/diagram-cluster-ds920+.png"
+    },
+    {
+      "name": "docker_hau-app01",
+      "description": "Docker Environment on hau-app01",
+      "notes": "",
+      "node_count": 1,
+      "nodes": [
+        "hau-app01"
+      ],
+      "vm_count": 3,
+      "svg": "assets/diagram-cluster-docker_hau-app01.svg",
+      "png": "assets/diagram-cluster-docker_hau-app01.png"
+    },
+    {
+      "name": "hau-hypcl01",
+      "description": "non 24x7 running Proxmox VE Cluster",
+      "notes": "Proxmox VE Cluster based on Lenovo M720q tiny",
+      "node_count": 3,
+      "nodes": [
+        "hau-hyp01",
+        "hau-hyp02",
+        "hau-hyp03"
+      ],
+      "vm_count": 3,
+      "svg": "assets/diagram-cluster-hau-hypcl01.svg",
+      "png": "assets/diagram-cluster-hau-hypcl01.png"
+    },
+    {
+      "name": "docker_oci-fra-app01",
+      "description": "Hosting of Central Docker Containers",
+      "notes": "",
+      "node_count": 1,
+      "nodes": [
+        "oci-fra-app01"
+      ],
+      "vm_count": 7,
+      "svg": "assets/diagram-cluster-docker_oci-fra-app01.svg",
+      "png": "assets/diagram-cluster-docker_oci-fra-app01.png"
+    }
+  ],
   "filter_tags": {
     "public": "diagram-public",
     "homelab": "diagram-homelab",

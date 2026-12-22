@@ -24,7 +24,7 @@ on:
       no_vms:
         description: 'Hide VMs/containers in main diagram'
         type: boolean
-        default: false
+        default: true
       cluster_context_levels:
         description: 'Parent switch levels in cluster diagrams (default: 1)'
         type: string

@@ -101,9 +101,11 @@ TAG_NO_VMS         = "diagram-no-vms"
 TAG_CLUSTER_EXCLUDE = "diagram-cluster-exclude"  # skip this cluster in --cluster-diagrams
 TAG_CLUSTER_NO_BOX  = "diagram-cluster-no-box"   # render cluster as solo node in main diagram
 
-# Netbox statuses that are never drawn (decommissioned objects).
-# offline / planned / staged / failed stay visible with a grey border.
-HIDDEN_STATUSES = {"decommissioning"}
+# Only objects with these Netbox statuses are drawn (whitelist).
+# Everything else (offline, failed, decommissioning, inventory, ...) is hidden.
+# Override with --statuses (comma-separated Netbox status values).
+DEFAULT_STATUSES = "active,staged,planned"
+VISIBLE_STATUSES = set(DEFAULT_STATUSES.split(","))
 
 # ── Static fallback (when Netbox is unreachable / no tagged devices) ──────────
 FALLBACK_PUBLIC: list[dict] = [
@@ -181,7 +183,7 @@ def _str(obj: dict | None, key: str) -> str:
 
 def _is_hidden(d: dict) -> bool:
     """True if the Netbox object has a status that should not appear in diagrams."""
-    return _str(d.get("status"), "value") in HIDDEN_STATUSES
+    return _str(d.get("status"), "value") not in VISIBLE_STATUSES
 
 def _make_node(d: dict, tags: set[str], source: str = "device") -> dict:
     """Build a unified node dict from a Netbox device or VM record."""
@@ -1516,7 +1518,15 @@ def main() -> None:
         "--cluster-context-levels", type=int, default=1, metavar="N",
         help="How many parent switch levels to show as context in cluster diagrams (default: 1)"
     )
+    parser.add_argument(
+        "--statuses", default=DEFAULT_STATUSES, metavar="LIST",
+        help="Comma-separated Netbox statuses that are drawn; all others are hidden "
+             f"(default: {DEFAULT_STATUSES})"
+    )
     args = parser.parse_args()
+
+    global VISIBLE_STATUSES
+    VISIBLE_STATUSES = {x.strip().lower() for x in args.statuses.split(",") if x.strip()}
 
     if args.cluster:
         args.cluster_diagrams = True
@@ -1714,3 +1724,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
