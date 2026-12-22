@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15 13:41 UTC",
+  "generated_at": "2026-12-22 00:03 UTC",
   "source": "netbox",
   "saas_count": 3,
-  "device_count": 54,
+  "device_count": 60,
   "pub_nodes": 3,
-  "lab_nodes": 15,
+  "lab_nodes": 17,
   "vm_count": 10,
-  "cable_count": 13,
+  "cable_count": 14,
   "tunnel_count": 2,
   "tunnel_source": "netbox",
   "clusters": [
@@ -56,7 +56,7 @@
       "nodes": [
         "oci-fra-app01"
       ],
-      "vm_count": 6,
+      "vm_count": 7,
       "svg": "assets/diagram-cluster-docker_oci-fra-app01.svg",
       "png": "assets/diagram-cluster-docker_oci-fra-app01.png"
     }
