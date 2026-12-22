@@ -103,7 +103,9 @@ TAG_CLUSTER_NO_BOX  = "diagram-cluster-no-box"   # render cluster as solo node i
 
 # Only objects with these Netbox statuses are drawn (whitelist).
 # Everything else (offline, failed, decommissioning, inventory, ...) is hidden.
-VISIBLE_STATUSES = {"active", "staged", "planned"}
+# Override with --statuses (comma-separated Netbox status values).
+DEFAULT_STATUSES = "active,staged,planned"
+VISIBLE_STATUSES = set(DEFAULT_STATUSES.split(","))
 
 # ── Static fallback (when Netbox is unreachable / no tagged devices) ──────────
 FALLBACK_PUBLIC: list[dict] = [
@@ -1516,7 +1518,15 @@ def main() -> None:
         "--cluster-context-levels", type=int, default=1, metavar="N",
         help="How many parent switch levels to show as context in cluster diagrams (default: 1)"
     )
+    parser.add_argument(
+        "--statuses", default=DEFAULT_STATUSES, metavar="LIST",
+        help="Comma-separated Netbox statuses that are drawn; all others are hidden "
+             f"(default: {DEFAULT_STATUSES})"
+    )
     args = parser.parse_args()
+
+    global VISIBLE_STATUSES
+    VISIBLE_STATUSES = {x.strip().lower() for x in args.statuses.split(",") if x.strip()}
 
     if args.cluster:
         args.cluster_diagrams = True
