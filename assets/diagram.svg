@@ -1,5 +1,5 @@
-<svg viewBox="0 0 1200 1548" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
-<rect width="1200" height="1548" fill="#0a0e14"/>
+<svg viewBox="0 0 1200 1394" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+<rect width="1200" height="1394" fill="#0a0e14"/>
 <rect x="0" y="168" width="1200" height="70" fill="#0c1118" opacity="0.85"/>
 <ellipse cx="600" cy="203" rx="90" ry="26" fill="none" stroke="#1e2a3a" stroke-width="1.5"/>
 <text x="600" y="208" text-anchor="middle" fill="#5a7a94" font-size="11" letter-spacing="3">INTERNET</text>
@@ -11,7 +11,6 @@
 <line x1="595" y1="696" x2="199" y2="778" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="793" y1="542" x2="793" y2="640" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="696" x2="605" y2="794" stroke="#7fa8c9" stroke-width="2.5"/>
-<line x1="694" y1="1276" x2="506" y2="1276" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="1004" x2="501" y2="1086" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="600" y1="388" x2="412" y2="470" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="1004" x2="689" y2="1086" stroke="#7fa8c9" stroke-width="2.5"/>
@@ -45,7 +44,7 @@
 <rect x="993" y="62" width="170" height="72" rx="2" fill="#0a0e14" stroke="#ff8c42" stroke-width="1"/>
 <text x="1078" y="94" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">vps-mon01</text>
 <text x="1078" y="111" text-anchor="middle" fill="#5a7a94" font-size="7">VPS for Monitoring</text>
-<rect x="28" y="258" width="1144" height="1254" rx="2" fill="none" stroke="#00e5a0" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="28" y="258" width="1144" height="1100" rx="2" fill="none" stroke="#00e5a0" stroke-width="1" stroke-dasharray="4,4"/>
 <text x="38" y="273" fill="#00e5a0" font-size="8" letter-spacing="2">HOME LAB</text>
 <rect x="515" y="316" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="600" y="342" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">UXG-Fiber</text>
@@ -103,14 +102,6 @@
 <rect x="604" y="1086" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="689" y="1118" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">2N IP Uni</text>
 <text x="689" y="1135" text-anchor="middle" fill="#5a7a94" font-size="7">2N Intercom</text>
-<rect x="421" y="1240" width="170" height="72" rx="2" fill="#0a0e14" stroke="#3a4a5a" stroke-width="1"/>
-<text x="506" y="1265" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">USW-Flex-2.5G-5-KG-</text>
-<text x="506" y="1278" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">Test</text>
-<text x="506" y="1295" text-anchor="middle" fill="#5a7a94" font-size="7">Switch for 2.5G In-House Tests</text>
-<rect x="609" y="1240" width="170" height="72" rx="2" fill="#0a0e14" stroke="#3a4a5a" stroke-width="1"/>
-<text x="694" y="1266" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">USW-Lite-8-PoE-Keller</text>
-<text x="694" y="1283" text-anchor="middle" fill="#5a7a94" font-size="7">Ubiquiti Switch - Backbone</text>
-<text x="694" y="1294" text-anchor="middle" fill="#5a7a94" font-size="7">Home Network</text>
 <line x1="702" y1="134" x2="600" y2="316" stroke="#00d4ff" stroke-width="2.5" stroke-dasharray="6,4" opacity="1"/>
 <rect x="578" y="212" width="146" height="27" rx="2" fill="#0a0e14" stroke="#00d4ff" stroke-width="1"/>
 <text x="651" y="223" text-anchor="middle" fill="#00d4ff" font-size="7" font-weight="600" letter-spacing="0.5">[WG] oci-fra-app01</text>
@@ -119,6 +110,6 @@
 <rect x="645" y="212" width="201" height="27" rx="2" fill="#0a0e14" stroke="#00d4ff" stroke-width="1"/>
 <text x="745" y="223" text-anchor="middle" fill="#00d4ff" font-size="7" font-weight="600" letter-spacing="0.5">[WG] vps-edge01</text>
 <text x="745" y="234" text-anchor="middle" fill="#5a7a94" font-size="6">Remote Access to internal Webservices</text>
-<rect x="843" y="1524" width="345" height="16" rx="2" fill="#111620" stroke="#1e2a3a" stroke-width="1" opacity="0.9"/>
-<text x="1015" y="1535" text-anchor="middle" fill="#5a7a94" font-size="6.5" letter-spacing="0.3">VMs / containers not shown  ·  use --cluster-diagrams for details</text>
+<rect x="843" y="1370" width="345" height="16" rx="2" fill="#111620" stroke="#1e2a3a" stroke-width="1" opacity="0.9"/>
+<text x="1015" y="1381" text-anchor="middle" fill="#5a7a94" font-size="6.5" letter-spacing="0.3">VMs / containers not shown  ·  use --cluster-diagrams for details</text>
 </svg>
