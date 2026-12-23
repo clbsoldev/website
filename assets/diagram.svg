@@ -1,19 +1,19 @@
-<svg viewBox="0 0 1200 1394" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
-<rect width="1200" height="1394" fill="#0a0e14"/>
+<svg viewBox="0 0 1200 1240" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+<rect width="1200" height="1240" fill="#0a0e14"/>
 <rect x="0" y="168" width="1200" height="70" fill="#0c1118" opacity="0.85"/>
 <ellipse cx="600" cy="203" rx="90" ry="26" fill="none" stroke="#1e2a3a" stroke-width="1.5"/>
 <text x="600" y="208" text-anchor="middle" fill="#5a7a94" font-size="11" letter-spacing="3">INTERNET</text>
 <line x1="310" y1="148" x2="600" y2="177" stroke="#5c8099" stroke-width="1.75" stroke-dasharray="6,4"/>
 <line x1="890" y1="148" x2="600" y2="177" stroke="#5c8099" stroke-width="1.75" stroke-dasharray="6,4"/>
 <line x1="600" y1="316" x2="600" y2="229" stroke="#5c8099" stroke-width="1.75" stroke-dasharray="6,4"/>
-<line x1="595" y1="696" x2="595" y2="932" stroke="#7fa8c9" stroke-width="2.5"/>
+<line x1="595" y1="696" x2="991" y2="778" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="696" x2="793" y2="794" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="696" x2="199" y2="778" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="793" y1="542" x2="793" y2="640" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="696" x2="605" y2="794" stroke="#7fa8c9" stroke-width="2.5"/>
-<line x1="595" y1="1004" x2="501" y2="1086" stroke="#7fa8c9" stroke-width="2.5"/>
+<line x1="991" y1="850" x2="881" y2="932" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="600" y1="388" x2="412" y2="470" stroke="#7fa8c9" stroke-width="2.5"/>
-<line x1="595" y1="1004" x2="689" y2="1086" stroke="#7fa8c9" stroke-width="2.5"/>
+<line x1="991" y1="850" x2="1069" y2="932" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="600" y1="388" x2="595" y2="470" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="542" x2="595" y2="624" stroke="#7fa8c9" stroke-width="2.5"/>
 <line x1="595" y1="696" x2="397" y2="794" stroke="#7fa8c9" stroke-width="2.5"/>
@@ -44,7 +44,7 @@
 <rect x="993" y="62" width="170" height="72" rx="2" fill="#0a0e14" stroke="#ff8c42" stroke-width="1"/>
 <text x="1078" y="94" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">vps-mon01</text>
 <text x="1078" y="111" text-anchor="middle" fill="#5a7a94" font-size="7">VPS for Monitoring</text>
-<rect x="28" y="258" width="1144" height="1100" rx="2" fill="none" stroke="#00e5a0" stroke-width="1" stroke-dasharray="4,4"/>
+<rect x="28" y="258" width="1144" height="946" rx="2" fill="none" stroke="#00e5a0" stroke-width="1" stroke-dasharray="4,4"/>
 <text x="38" y="273" fill="#00e5a0" font-size="8" letter-spacing="2">HOME LAB</text>
 <rect x="515" y="316" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="600" y="342" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">UXG-Fiber</text>
@@ -81,27 +81,24 @@
 <rect x="312" y="794" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="397" y="826" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-app01</text>
 <text x="397" y="843" text-anchor="middle" fill="#5a7a94" font-size="7">RasPi 4B+ 1GB as Docker Host</text>
-<rect x="510" y="754" width="566" height="122" rx="3" fill="none" stroke="#00e5a0" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="793" y="774" text-anchor="middle" fill="#e8f4ff" font-size="8" font-weight="600" letter-spacing="0.5">hau-hypcl01</text>
-<text x="793" y="785" text-anchor="middle" fill="#5a7a94" font-size="6.5">non 24x7 running Proxmox VE Cluster</text>
+<rect x="510" y="754" width="378" height="122" rx="3" fill="none" stroke="#00e5a0" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="699" y="774" text-anchor="middle" fill="#e8f4ff" font-size="8" font-weight="600" letter-spacing="0.5">hau-hypcl01</text>
+<text x="699" y="785" text-anchor="middle" fill="#5a7a94" font-size="6.5">non 24x7 running Proxmox VE Cluster</text>
 <rect x="520" y="794" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="605" y="826" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-hyp01</text>
 <text x="605" y="843" text-anchor="middle" fill="#5a7a94" font-size="7">PVE Node 01</text>
 <rect x="708" y="794" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
 <text x="793" y="826" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-hyp02</text>
 <text x="793" y="843" text-anchor="middle" fill="#5a7a94" font-size="7">PVE Node 02</text>
-<rect x="896" y="794" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
-<text x="981" y="826" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-hyp03</text>
-<text x="981" y="843" text-anchor="middle" fill="#5a7a94" font-size="7">PVE Node 3, single Network</text>
-<rect x="510" y="932" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
-<text x="595" y="958" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-sw201</text>
-<text x="595" y="975" text-anchor="middle" fill="#5a7a94" font-size="7">Cisco Switch for Webex Calling</text>
-<text x="595" y="986" text-anchor="middle" fill="#5a7a94" font-size="7">Endpoints</text>
-<rect x="416" y="1086" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
-<text x="501" y="1125" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">2N IP Audio Kit</text>
-<rect x="604" y="1086" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
-<text x="689" y="1118" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">2N IP Uni</text>
-<text x="689" y="1135" text-anchor="middle" fill="#5a7a94" font-size="7">2N Intercom</text>
+<rect x="906" y="778" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
+<text x="991" y="804" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">hau-sw201</text>
+<text x="991" y="821" text-anchor="middle" fill="#5a7a94" font-size="7">Cisco Switch for Webex Calling</text>
+<text x="991" y="832" text-anchor="middle" fill="#5a7a94" font-size="7">Endpoints</text>
+<rect x="796" y="932" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
+<text x="881" y="971" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">2N IP Audio Kit</text>
+<rect x="984" y="932" width="170" height="72" rx="2" fill="#0a0e14" stroke="#00e5a0" stroke-width="1"/>
+<text x="1069" y="964" text-anchor="middle" fill="#e8f4ff" font-size="9" font-weight="600">2N IP Uni</text>
+<text x="1069" y="981" text-anchor="middle" fill="#5a7a94" font-size="7">2N Intercom</text>
 <line x1="702" y1="134" x2="600" y2="316" stroke="#00d4ff" stroke-width="2.5" stroke-dasharray="6,4" opacity="1"/>
 <rect x="578" y="212" width="146" height="27" rx="2" fill="#0a0e14" stroke="#00d4ff" stroke-width="1"/>
 <text x="651" y="223" text-anchor="middle" fill="#00d4ff" font-size="7" font-weight="600" letter-spacing="0.5">[WG] oci-fra-app01</text>
@@ -110,6 +107,6 @@
 <rect x="645" y="212" width="201" height="27" rx="2" fill="#0a0e14" stroke="#00d4ff" stroke-width="1"/>
 <text x="745" y="223" text-anchor="middle" fill="#00d4ff" font-size="7" font-weight="600" letter-spacing="0.5">[WG] vps-edge01</text>
 <text x="745" y="234" text-anchor="middle" fill="#5a7a94" font-size="6">Remote Access to internal Webservices</text>
-<rect x="843" y="1370" width="345" height="16" rx="2" fill="#111620" stroke="#1e2a3a" stroke-width="1" opacity="0.9"/>
-<text x="1015" y="1381" text-anchor="middle" fill="#5a7a94" font-size="6.5" letter-spacing="0.3">VMs / containers not shown  ·  use --cluster-diagrams for details</text>
+<rect x="843" y="1216" width="345" height="16" rx="2" fill="#111620" stroke="#1e2a3a" stroke-width="1" opacity="0.9"/>
+<text x="1015" y="1227" text-anchor="middle" fill="#5a7a94" font-size="6.5" letter-spacing="0.3">VMs / containers not shown  ·  use --cluster-diagrams for details</text>
 </svg>
