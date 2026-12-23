@@ -107,6 +107,26 @@ TAG_CLUSTER_NO_BOX  = "diagram-cluster-no-box"   # render cluster as solo node i
 DEFAULT_STATUSES = "active,staged,planned"
 VISIBLE_STATUSES = set(DEFAULT_STATUSES.split(","))
 
+# Border style of hardware (device) cards per Netbox status.
+#   color: "zone" = zone colour (green in Home Lab, orange in Public), or a hex value
+#   dash : SVG stroke-dasharray ("" = solid line)
+# VM/container cards and cluster boxes keep their own fixed styling.
+STATUS_STYLES: dict[str, dict[str, str]] = {
+    "active":  {"color": "zone",    "dash": ""},
+    "staged":  {"color": "#7f93a6", "dash": ""},
+    "planned": {"color": "#7f93a6", "dash": "5,3"},
+    "offline": {"color": "#ff4d4f", "dash": "5,3"},
+    "failed":  {"color": "#ff4d4f", "dash": ""},
+}
+STATUS_STYLE_FALLBACK = {"color": "#7f93a6", "dash": "5,3"}  # any other status shown via --statuses
+
+
+def _hw_style(status: str, zone_color: str) -> tuple[str, str]:
+    """Return (stroke colour, dasharray) for a hardware card."""
+    st = STATUS_STYLES.get((status or "active").lower(), STATUS_STYLE_FALLBACK)
+    color = zone_color if st["color"] == "zone" else st["color"]
+    return color, st["dash"]
+
 # ── Static fallback (when Netbox is unreachable / no tagged devices) ──────────
 FALLBACK_PUBLIC: list[dict] = [
     {"name": "VPS · Monitoring",  "description": "Nagios Core · cron-job.org heartbeat", "status": "active", "vms": [], "cluster_id": None, "no_vms": True},
@@ -965,11 +985,12 @@ def build_svg(
     def _text_lines(text: str, max_w: int, wrap_w: int) -> list[str]:
         return _wrap(text, wrap_w)[:3]
 
-    def render_card(x, y, name, description, bdr, cw=DW, ch=DH):
+    def render_card(x, y, name, description, bdr, cw=DW, ch=DH, dash=""):
         ccx = x + cw // 2
         ccy = y + ch // 2
+        da  = f' stroke-dasharray="{dash}"' if dash else ""
         a(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="2" '
-          f'fill="{C["bg"]}" stroke="{bdr}" stroke-width="1"/>')
+          f'fill="{C["bg"]}" stroke="{bdr}" stroke-width="1"{da}/>')
         nls = _wrap(name, 22)[:2]
         dls = _desc_lines(description, 30)
         nh  = len(nls) * 13
@@ -1039,10 +1060,10 @@ def build_svg(
         cnt = min(row_max2, len(pub) - ri * row_max2)
         total_rw = cnt * DW + (cnt-1) * HGAP
         rx0 = pub_x + (PUB_W - total_rw) // 2
-        bdr = C["pub"] if node.get("status","active") == "active" else C["off"]
+        bdr, dash = _hw_style(node.get("status"), C["pub"])
         ccx, ccy = render_card(
             rx0 + ci*(DW+HGAP), base_y2 + ri*(DH+VGAP*2),
-            node.get("display_name", node["name"]), node.get("description",""), bdr)
+            node.get("display_name", node["name"]), node.get("description",""), bdr, dash=dash)
         pos_index[node["name"]] = (ccx, ccy)
 
     # ── Internet band (rendered into svg list directly so it sits BELOW conn_lines) ──
@@ -1094,9 +1115,9 @@ def build_svg(
 
                 if it["type"] == "solo":
                     node = it["nodes"][0]
-                    bdr  = C["lab"] if node.get("status","active") == "active" else C["off"]
+                    bdr, dash = _hw_style(node.get("status"), C["lab"])
                     ccx, ccy = render_card(ix, card_y, node.get("display_name", node["name"]),
-                                           node.get("description",""), bdr)
+                                           node.get("description",""), bdr, dash=dash)
                     pos_index[node["name"]] = (ccx, ccy)
 
                     # UXG-Fiber → Internet ellipse: from card top centre to ellipse bottom
@@ -1166,9 +1187,9 @@ def build_svg(
                     # Cards sit below the cluster header
                     inner_card_y = box_top_y + CLUSTER_PAD + hdr_h + 6
                     for j2, node in enumerate(ms):
-                        bdr2 = C["lab"] if node.get("status","active") == "active" else C["off"]
+                        bdr2, dash2 = _hw_style(node.get("status"), C["lab"])
                         ccx, ccy = render_card(inner_xs[j2], inner_card_y,
-                                               node["name"], node.get("description",""), bdr2)
+                                               node["name"], node.get("description",""), bdr2, dash=dash2)
                         pos_index[node["name"]] = (ccx, ccy)
 
                     primary = next((n for n in ms if n.get("cluster_primary")), ms[0])
@@ -1311,10 +1332,11 @@ def build_cluster_svg(
         x0 = zone_x + max(0, (zone_w - total) // 2)
         return [x0 + i*(cw+gap) for i in range(count)]
 
-    def _card(x, y, name, desc, bdr, cw=CW, ch=CH):
+    def _card(x, y, name, desc, bdr, cw=CW, ch=CH, dash=""):
         ccx, ccy = x + cw//2, y + ch//2
+        da = f' stroke-dasharray="{dash}"' if dash else ""
         a(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="2" '
-          f'fill="{C["bg"]}" stroke="{bdr}" stroke-width="1"/>')
+          f'fill="{C["bg"]}" stroke="{bdr}" stroke-width="1"{da}/>')
         nls = _wrap(name, 22)[:2]
         dls = _desc_lines(desc, 32)
         nh  = len(nls) * 13
@@ -1420,9 +1442,9 @@ def build_cluster_svg(
     # Build parent → list of (card_cx, card_top_y) using node_parent_map for accuracy
     parent_to_nodes: dict[str, list[tuple[int,int]]] = {}
     for j, node in enumerate(nodes):
-        bdr = C["lab"] if node.get("status","active") == "active" else C["off"]
+        bdr, dash = _hw_style(node.get("status"), C["lab"])
         ccx, ccy = _card(node_xs[j], node_y, node.get("display_name", node["name"]),
-                         node.get("description",""), bdr)
+                         node.get("description",""), bdr, dash=dash)
         pos_index[node["name"]] = (ccx, ccy)
         # node_parent_map gives the accurate switch per node (supports dual-NIC)
         pname = node_parent_map.get(node["name"]) or node.get("_parent")
