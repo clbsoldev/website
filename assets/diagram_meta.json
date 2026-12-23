@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23 19:07 UTC",
+  "generated_at": "2026-12-23 20:14 UTC",
   "source": "netbox",
   "saas_count": 3,
   "device_count": 61,
   "pub_nodes": 3,
-  "lab_nodes": 13,
+  "lab_nodes": 14,
   "vm_count": 10,
   "cable_count": 12,
   "tunnel_count": 2,
@@ -38,10 +38,11 @@
       "name": "hau-hypcl01",
       "description": "non 24x7 running Proxmox VE Cluster",
       "notes": "Proxmox VE Cluster based on Lenovo M720q tiny",
-      "node_count": 2,
+      "node_count": 3,
       "nodes": [
         "hau-hyp01",
-        "hau-hyp02"
+        "hau-hyp02",
+        "hau-hyp03"
       ],
       "vm_count": 3,
       "svg": "assets/diagram-cluster-hau-hypcl01.svg",
