@@ -102,9 +102,10 @@ TAG_CLUSTER_EXCLUDE = "diagram-cluster-exclude"  # skip this cluster in --cluste
 TAG_CLUSTER_NO_BOX  = "diagram-cluster-no-box"   # render cluster as solo node in main diagram
 
 # Only objects with these Netbox statuses are drawn (whitelist).
-# Everything else (offline, failed, decommissioning, inventory, ...) is hidden.
+# Everything else (decommissioning, inventory, ...) is hidden.
+# Border styles per status: see STATUS_STYLES below.
 # Override with --statuses (comma-separated Netbox status values).
-DEFAULT_STATUSES = "active,staged,planned"
+DEFAULT_STATUSES = "active,staged,planned,offline,failed"
 VISIBLE_STATUSES = set(DEFAULT_STATUSES.split(","))
 
 # Border style of hardware (device) cards per Netbox status.

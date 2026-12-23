@@ -25,6 +25,10 @@ on:
         description: 'Hide VMs/containers in main diagram'
         type: boolean
         default: true
+      statuses:
+        description: 'Netbox statuses to draw, comma-separated (empty = script default)'
+        type: string
+        default: ''
       cluster_context_levels:
         description: 'Parent switch levels in cluster diagrams (default: 1)'
         type: string
@@ -80,6 +84,9 @@ jobs:
             fi
             if [ "${{ github.event.inputs.no_vms }}" = "true" ]; then
               ARGS="$ARGS --no-vms"
+            fi
+            if [ -n "${{ github.event.inputs.statuses }}" ]; then
+              ARGS="$ARGS --statuses ${{ github.event.inputs.statuses }}"
             fi
             if [ -n "${{ github.event.inputs.cluster_context_levels }}" ] && \
                [ "${{ github.event.inputs.cluster_context_levels }}" != "1" ]; then
